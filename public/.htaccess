@@ -1,0 +1,10 @@
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]
+
+# URLs personnalisées
+RewriteRule ^produit/([0-9]+)/?$ index.php?page=product&id=$1 [QSA,L]
+RewriteRule ^categorie/([0-9]+)/?$ index.php?page=category&id=$1 [QSA,L]
+RewriteRule ^panier/?$ index.php?page=cart [QSA,L]
+RewriteRule ^commander/?$ index.php?page=checkout [QSA,L]
